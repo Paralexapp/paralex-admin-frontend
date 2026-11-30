@@ -65,7 +65,7 @@ export default function LawyerVerification() {
       sortValue: (r) => (r.name || '').toLowerCase(),
       render: (r) => (
         <div className="flex items-center gap-3">
-          <Avatar name={r.name} size="sm" />
+          <Avatar name={r.name} src={r.photoUrl} size="sm" />
           <div className="min-w-0">
             <p className="truncate font-medium text-stone-900">{r.name || 'Unnamed'}</p>
             <p className="truncate text-xs text-stone-500">{r.email || '—'}{r.phone ? ` · ${r.phone}` : ''}</p>

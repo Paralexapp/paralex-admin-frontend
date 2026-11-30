@@ -78,6 +78,7 @@ export default function BailiffProfile() {
         <ProfileHero
           loading={loading}
           name={name}
+          src={b?.photoUrl}
           subtitle="Court bailiff"
           badges={b && <Badge tone={verificationTone[b.verification] || 'neutral'} dot>{verificationLabel[b.verification] || b.verification}</Badge>}
           meta={[
@@ -106,9 +107,11 @@ export default function BailiffProfile() {
             <Card className="lg:col-span-2">
               <CardHeader title="Documents" description="What the bailiff uploaded. Click to open full size." />
               <div className="grid gap-4 p-6 pt-2 sm:grid-cols-3">
+                <DocTile label="Profile photo" url={b.photoUrl} />
                 <DocTile label="Reference letter" url={b.referenceLetterUrl} />
                 <DocTile label="CV" url={b.cvUrl} />
-                <DocTile label="ID or appointment letter" url={b.callToBarUrl} />
+                {/* Only bailiffs who signed up on an older app sent an ID; the current app asks for the photo, letter and CV. */}
+                {b.callToBarUrl && <DocTile label="ID or appointment letter" url={b.callToBarUrl} />}
               </div>
             </Card>
             <Card>
@@ -147,7 +150,7 @@ export default function BailiffProfile() {
         title={deciding ? `Verify ${name}?` : `${verified ? 'Remove verification for' : 'Reject'} ${name}?`}
         description={
           deciding
-            ? 'Check their reference letter, CV and ID first. They get a "You\'re verified" notification and can take jobs from lawyers.'
+            ? 'Check their photo, reference letter and CV first. They get a "You\'re verified" notification and can take jobs from lawyers.'
             : 'They get a notification with your reason and can fix their details and submit again.'
         }
         footer={

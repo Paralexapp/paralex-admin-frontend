@@ -15,7 +15,7 @@ const TABS = [
   { value: 'ALL', label: 'All' },
 ];
 
-const docCount = (r) => [r.referenceLetterUrl, r.cvUrl, r.callToBarUrl].filter((u) => typeof u === 'string' && /^https:/i.test(u)).length;
+const docCount = (r) => [r.photoUrl, r.referenceLetterUrl, r.cvUrl, r.callToBarUrl].filter((u) => typeof u === 'string' && /^https:/i.test(u)).length;
 
 /** Court bailiffs. Open one to see their documents and verify them, like riders under Drivers. */
 export default function Bailiffs() {
@@ -31,7 +31,7 @@ export default function Bailiffs() {
       sortValue: (r) => (r.name || '').toLowerCase(),
       render: (r) => (
         <div className="flex items-center gap-3">
-          <Avatar name={r.name} size="sm" />
+          <Avatar name={r.name} src={r.photoUrl} size="sm" />
           <div className="min-w-0">
             <p className="truncate font-medium text-stone-900">{r.name || 'Unnamed'}</p>
             <p className="truncate text-xs text-stone-500">{r.email || '—'}{r.phone ? ` · ${r.phone}` : ''}</p>
@@ -77,7 +77,7 @@ export default function Bailiffs() {
     <>
       <PageHeader
         title="Bailiffs"
-        description="Open a bailiff to check their reference letter, CV and employment, then verify them."
+        description="Open a bailiff to check their photo, reference letter, CV and employment, then verify them."
       />
 
       <div className="mb-4 flex flex-wrap gap-2" role="tablist">
