@@ -23,8 +23,8 @@ const tone = { PENDING: 'warning', VERIFIED: 'success', REJECTED: 'danger', NOT_
 const label = { PENDING: 'To verify', VERIFIED: 'Verified', REJECTED: 'Rejected', NOT_SUBMITTED: 'Not submitted' };
 
 /**
- * Lawyers and bailiffs waiting for Paralex to check their Supreme Court (or court registration)
- * number. Verified providers are listed first in the app with a badge.
+ * Lawyers waiting for Paralex to check their Supreme Court number. Verified lawyers are listed
+ * first in the app with a badge. Bailiffs have their own page (Bailiffs) with their documents.
  */
 export default function LawyerVerification() {
   const [tab, setTab] = useState('PENDING');
@@ -74,20 +74,14 @@ export default function LawyerVerification() {
       ),
     },
     {
-      key: 'type',
-      header: 'Type',
-      mobileHidden: true,
-      render: (r) => <Badge tone={r.providerType === 'BAILIFF' ? 'brand' : 'neutral'}>{r.providerType === 'BAILIFF' ? 'Bailiff' : 'Lawyer'}</Badge>,
-    },
-    {
       key: 'scn',
-      header: 'SCN / Reg. no.',
+      header: 'Supreme Court no.',
       render: (r) => (
         <div>
           <span className="tabular">{r.supremeCourtNumber || '—'}</span>
           {r.callToBarUrl && /^https:/i.test(r.callToBarUrl) && (
             <a href={r.callToBarUrl} target="_blank" rel="noopener noreferrer" className="mt-0.5 flex items-center gap-1 text-xs text-brand-700 hover:underline">
-              {r.providerType === 'BAILIFF' ? 'ID document' : 'Call to Bar certificate'} <PiArrowSquareOut className="size-3" />
+              Call to Bar certificate <PiArrowSquareOut className="size-3" />
             </a>
           )}
           {r.yearCalledToBar ? <p className="text-xs text-stone-400">Called {r.yearCalledToBar}</p> : null}
@@ -130,14 +124,14 @@ export default function LawyerVerification() {
     },
   ];
 
-  const rows = Array.isArray(data) ? data : [];
+  const rows = (Array.isArray(data) ? data : []).filter((r) => r.providerType !== 'BAILIFF');
   const row = deciding?.row;
 
   return (
     <>
       <PageHeader
         title="Lawyer verification"
-        description="Check each Supreme Court number before a lawyer shows as verified in the app. Bailiffs appear here too."
+        description="Check each Supreme Court number before a lawyer shows as verified in the app. Bailiffs are verified under Bailiffs."
         actions={
           <Button as="a" href={ADMIN_VERIFYLAWYER_URL} target="_blank" rel="noopener noreferrer" variant="secondary" icon={PiArrowSquareOut}>
             Check a number
@@ -172,7 +166,7 @@ export default function LawyerVerification() {
         empty={{
           icon: PiSealCheck,
           title: tab === 'PENDING' ? 'Nobody waiting' : tab === 'VERIFIED' ? 'No one verified yet' : 'No one rejected',
-          description: tab === 'PENDING' ? 'New lawyers and bailiffs appear here when they submit their details.' : '',
+          description: tab === 'PENDING' ? 'New lawyers appear here when they submit their details.' : '',
         }}
       />
 

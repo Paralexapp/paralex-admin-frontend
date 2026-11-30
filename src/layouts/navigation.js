@@ -15,6 +15,7 @@ import {
   PiUsersThree,
   PiDeviceMobile,
   PiMapPinArea,
+  PiShieldCheck,
 } from "react-icons/pi";
 import { ADMIN_VERIFYLAWYER_URL } from "../utils/constants";
 
@@ -32,6 +33,7 @@ export const navSections = [
       { to: "/admin/lawyer-verification", label: "Lawyer verification", icon: PiSealCheck },
       { to: "/admin/drivers", label: "Drivers", icon: PiSteeringWheel, match: ["/admin/driver/", "/admin/add-driver"] },
       { to: "/admin/online-riders", label: "Online riders", icon: PiMapPinArea },
+      { to: "/admin/bailiffs", label: "Bailiffs", icon: PiShieldCheck, match: ["/admin/bailiff/"] },
     ],
   },
   {
@@ -80,6 +82,8 @@ const titles = [
   ["/admin/driver/", "Driver profile"],
   ["/admin/add-driver", "Add driver"],
   ["/admin/online-riders", "Online riders"],
+  ["/admin/bailiffs", "Bailiffs"],
+  ["/admin/bailiff/", "Bailiff profile"],
   ["/admin/bailbond/", "Bail bond request"],
   ["/admin/bailbond", "Bail bonds"],
   ["/admin/logistics", "Deliveries"],
