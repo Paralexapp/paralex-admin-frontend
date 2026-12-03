@@ -24,7 +24,7 @@ const label = { PENDING: 'To verify', VERIFIED: 'Verified', REJECTED: 'Rejected'
 
 /**
  * Lawyers waiting for Paralex to check their Supreme Court number. Verified lawyers are listed
- * first in the app with a badge. Bailiffs have their own page (Bailiffs) with their documents.
+ * first in the app with a badge. Process servers have their own page (Process servers) with their documents.
  */
 export default function LawyerVerification() {
   const [tab, setTab] = useState('PENDING');
@@ -131,7 +131,7 @@ export default function LawyerVerification() {
     <>
       <PageHeader
         title="Lawyer verification"
-        description="Check each Supreme Court number before a lawyer shows as verified in the app. Bailiffs are verified under Bailiffs."
+        description="Check each Supreme Court number before a lawyer shows as verified in the app. Process servers are verified under Process servers."
         actions={
           <Button as="a" href={ADMIN_VERIFYLAWYER_URL} target="_blank" rel="noopener noreferrer" variant="secondary" icon={PiArrowSquareOut}>
             Check a number

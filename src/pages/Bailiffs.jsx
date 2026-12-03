@@ -17,7 +17,7 @@ const TABS = [
 
 const docCount = (r) => [r.photoUrl, r.referenceLetterUrl, r.cvUrl, r.callToBarUrl].filter((u) => typeof u === 'string' && /^https:/i.test(u)).length;
 
-/** Court bailiffs. Open one to see their documents and verify them, like riders under Drivers. */
+/** Court process servers (called bailiffs in the code). Open one to see their documents and verify them, like riders under Drivers. */
 export default function Bailiffs() {
   const [tab, setTab] = useState('PENDING');
   const load = useCallback(() => loadBailiffs(tab), [tab]);
@@ -76,8 +76,8 @@ export default function Bailiffs() {
   return (
     <>
       <PageHeader
-        title="Bailiffs"
-        description="Open a bailiff to check their photo, reference letter, CV and employment, then verify them."
+        title="Process servers"
+        description="Open a process server to check their photo, reference letter, CV and employment, then verify them."
       />
 
       <div className="mb-4 flex flex-wrap gap-2" role="tablist">
@@ -101,14 +101,14 @@ export default function Bailiffs() {
         error={error}
         onRetry={reload}
         getRowKey={(r) => r.userId}
-        rowHref={(r) => `/admin/bailiff/${encodeURIComponent(r.userId)}`}
+        rowHref={(r) => `/admin/process-server/${encodeURIComponent(r.userId)}`}
         searchText={(r) => `${r.name || ''} ${r.email || ''} ${r.phone || ''} ${r.state || ''}`}
         searchPlaceholder="Search by name, email, phone or state"
         initialSort={{ key: 'when', dir: 'desc' }}
         empty={{
           icon: PiShieldCheck,
-          title: tab === 'PENDING' ? 'Nobody waiting' : 'No bailiffs here',
-          description: tab === 'PENDING' ? 'New bailiffs appear here when they submit their documents.' : '',
+          title: tab === 'PENDING' ? 'Nobody waiting' : 'No process servers here',
+          description: tab === 'PENDING' ? 'New process servers appear here when they submit their documents.' : '',
         }}
       />
     </>

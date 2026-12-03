@@ -50,6 +50,9 @@ export const router = createBrowserRouter([
           { path: "add-driver", lazy: page(() => import("./pages/AddDriver")) },
           { path: "online-riders", lazy: page(() => import("./pages/OnlineRiders")) },
           { path: "driver/:driverId", lazy: page(() => import("./pages/DriverProfile")) },
+          { path: "process-servers", lazy: page(() => import("./pages/Bailiffs")) },
+          { path: "process-server/:userId", lazy: page(() => import("./pages/BailiffProfile")) },
+          // Old links (before "bailiff" became "process server")
           { path: "bailiffs", lazy: page(() => import("./pages/Bailiffs")) },
           { path: "bailiff/:userId", lazy: page(() => import("./pages/BailiffProfile")) },
           { path: "notifications", lazy: page(() => import("./pages/Notifications")) },

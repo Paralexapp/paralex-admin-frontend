@@ -18,19 +18,19 @@ import Modal from '../components/ui/Modal';
 import { Field, Textarea } from '../components/ui/Form';
 import { EmptyState, ErrorState, Skeleton } from '../components/ui/States';
 
-/** One bailiff: contact, employment and uploaded documents, with Verify / Reject. */
+/** One process server: contact, employment and uploaded documents, with Verify / Reject. */
 export default function BailiffProfile() {
   const { userId } = useParams();
   const { data: b, loading, error, reload } = useAsync(() => loadBailiff(userId), [userId]);
   const [deciding, setDeciding] = useState(null); // true = verify, false = reject/remove
   const [note, setNote] = useState('');
   const [working, setWorking] = useState(false);
-  const back = { to: '/admin/bailiffs', label: 'All bailiffs' };
+  const back = { to: '/admin/process-servers', label: 'All process servers' };
 
   if (error) {
     return (
       <>
-        <PageHeader title="Bailiff profile" back={back} />
+        <PageHeader title="Process server profile" back={back} />
         <Card><ErrorState message={error} onRetry={reload} /></Card>
       </>
     );
@@ -38,13 +38,13 @@ export default function BailiffProfile() {
   if (!loading && !b) {
     return (
       <>
-        <PageHeader title="Bailiff profile" back={back} />
-        <Card><EmptyState icon={PiShieldCheck} title="Bailiff not found" description="They may not have finished signing up." /></Card>
+        <PageHeader title="Process server profile" back={back} />
+        <Card><EmptyState icon={PiShieldCheck} title="Process server not found" description="They may not have finished signing up." /></Card>
       </>
     );
   }
 
-  const name = b?.name || 'Unnamed bailiff';
+  const name = b?.name || 'Unnamed process server';
   const verified = b?.verification === 'VERIFIED';
   const rejected = b?.verification === 'REJECTED';
 
@@ -73,13 +73,13 @@ export default function BailiffProfile() {
 
   return (
     <>
-      <PageHeader title="Bailiff profile" back={back} />
+      <PageHeader title="Process server profile" back={back} />
       <div className="space-y-6">
         <ProfileHero
           loading={loading}
           name={name}
           src={b?.photoUrl}
-          subtitle="Court bailiff"
+          subtitle="Court process server"
           badges={b && <Badge tone={verificationTone[b.verification] || 'neutral'} dot>{verificationLabel[b.verification] || b.verification}</Badge>}
           meta={[
             b?.email && { icon: PiEnvelopeSimple, text: b.email },
@@ -89,7 +89,7 @@ export default function BailiffProfile() {
           actions={
             !loading && (
               <div className="flex flex-wrap gap-2">
-                {!verified && <Button icon={PiCheck} onClick={() => open(true)}>Verify bailiff</Button>}
+                {!verified && <Button icon={PiCheck} onClick={() => open(true)}>Verify process server</Button>}
                 {!rejected && (
                   <Button variant={verified ? 'danger-ghost' : 'secondary'} icon={PiX} onClick={() => open(false)}>
                     {verified ? 'Remove verification' : 'Reject'}
@@ -105,7 +105,7 @@ export default function BailiffProfile() {
         ) : (
           <div className="grid items-start gap-6 lg:grid-cols-2">
             <Card className="lg:col-span-2">
-              <CardHeader title="Documents" description="What the bailiff uploaded. Click to open full size." />
+              <CardHeader title="Documents" description="What the process server uploaded. Click to open full size." />
               <div className="grid gap-4 p-6 pt-2 sm:grid-cols-3">
                 <DocTile label="Profile photo" url={b.photoUrl} />
                 <DocTile label="Reference letter" url={b.referenceLetterUrl} />
