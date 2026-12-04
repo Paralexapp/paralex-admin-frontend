@@ -80,7 +80,7 @@ export default function LawyerVerification() {
         <div>
           <span className="tabular">{r.supremeCourtNumber || '—'}</span>
           {r.callToBarUrl && /^https:/i.test(r.callToBarUrl) && (
-            <a href={r.callToBarUrl} target="_blank" rel="noopener noreferrer" className="mt-0.5 flex items-center gap-1 text-xs text-brand-700 hover:underline">
+            <a href={r.callToBarUrl} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="mt-0.5 flex items-center gap-1 text-xs text-brand-700 hover:underline">
               Call to Bar certificate <PiArrowSquareOut className="size-3" />
             </a>
           )}
@@ -110,7 +110,7 @@ export default function LawyerVerification() {
       key: 'actions',
       header: '',
       render: (r) => (
-        <div className="flex justify-end gap-2">
+        <div className="flex justify-end gap-2" onKeyDown={(e) => e.stopPropagation()}>
           {r.verification !== 'VERIFIED' && (
             <Button size="sm" icon={PiCheck} onClick={(e) => { e.stopPropagation(); open(r, true); }}>Verify</Button>
           )}
@@ -131,7 +131,7 @@ export default function LawyerVerification() {
     <>
       <PageHeader
         title="Lawyer verification"
-        description="Check each Supreme Court number before a lawyer shows as verified in the app. Process servers are verified under Process servers."
+        description="Check each Supreme Court number before a lawyer shows as verified in the app. Click a lawyer to see their full profile. Process servers are verified under Process servers."
         actions={
           <Button as="a" href={ADMIN_VERIFYLAWYER_URL} target="_blank" rel="noopener noreferrer" variant="secondary" icon={PiArrowSquareOut}>
             Check a number
@@ -160,6 +160,8 @@ export default function LawyerVerification() {
         error={error}
         onRetry={reload}
         getRowKey={(r) => r.userId}
+        // Click a lawyer to open their full profile; Verify / Reject and the certificate link still work in place.
+        rowHref={(r) => `/admin/lawyer/${encodeURIComponent(r.userId)}`}
         searchText={(r) => `${r.name || ''} ${r.email || ''} ${r.phone || ''} ${r.supremeCourtNumber || ''}`}
         searchPlaceholder="Search by name, email or number"
         initialSort={{ key: 'when', dir: 'desc' }}
